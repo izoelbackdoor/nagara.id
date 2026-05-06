@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foam & Fold — Nagara Laundry Solutions</title>
+<meta name="description" content="Foam & Fold adalah layanan laundry profesional B2B di Bandung untuk kost, hunian, dan klinik dengan sistem retainer bulanan.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0a;--paper:#f5f2ea;--cream:#ede9db;--white:#faf9f6;
+  --green:#0f6e56;--green-soft:rgba(15,110,86,.07);--green-mid:rgba(15,110,86,.15);
+  --red:#c8382a;--muted:#7c7c70;--border:rgba(12,12,10,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.cur,.cur-r{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border-radius:50%;}
+.cur{width:9px;height:9px;background:var(--green);transition:width .18s,height .18s;}
+.cur-r{width:30px;height:30px;border:1.5px solid rgba(15,110,86,.3);z-index:9998;transition:all .2s cubic-bezier(.16,1,.3,1);}
+@media(hover:none){.cur,.cur-r{display:none;}}
+
+/* ── GLOBAL NAV ── */
+.g-nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(245,242,234,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.g-nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.85rem 3rem;gap:2rem;}
+.g-brand{text-decoration:none;display:flex;flex-direction:column;gap:1px;}
+.g-wordmark{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.01em;line-height:1;}
+.g-wordmark span{color:var(--red);}
+.g-sub{font-size:9px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;}
+.g-breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:12px;color:var(--muted);}
+.g-breadcrumb a{color:var(--muted);text-decoration:none;transition:color .2s;}
+.g-breadcrumb a:hover{color:var(--ink);}
+.g-breadcrumb-sep{opacity:.4;}
+.g-breadcrumb-current{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--green);}
+.g-units{display:flex;gap:.25rem;align-items:center;}
+.g-unit-pill{font-size:12px;font-weight:500;padding:6px 14px;border-radius:100px;text-decoration:none;border:1px solid var(--border);color:var(--muted);transition:all .2s;white-space:nowrap;}
+.g-unit-pill:hover{border-color:rgba(12,12,10,.25);color:var(--ink);}
+.g-unit-pill.active-foam{background:var(--green);color:#fff;border-color:var(--green);}
+.g-unit-pill.nadi:hover{border-color:#185fa5;color:#185fa5;}
+.g-sep{width:1px;height:18px;background:var(--border);margin:0 .25rem;}
+.g-cta{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;background:var(--green);color:#fff;border:none;border-radius:6px;padding:9px 18px;text-decoration:none;cursor:none;transition:background .2s;white-space:nowrap;}
+.g-cta:hover{background:#094d3c;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:9rem 3rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:var(--white);}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:72px 72px;opacity:.4;mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.5) 35%,rgba(0,0,0,.5) 75%,transparent);}
+.hero-bg-text{position:absolute;bottom:-1rem;right:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(120px,16vw,200px);color:rgba(15,110,86,.04);line-height:1;pointer-events:none;user-select:none;letter-spacing:-.04em;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(15,110,86,.08);border:1px solid rgba(15,110,86,.18);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--green);letter-spacing:.06em;margin-bottom:1.8rem;animation:up .6s ease both;}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,6vw,5.2rem);font-weight:800;line-height:.96;letter-spacing:-.03em;margin-bottom:1.8rem;max-width:760px;animation:up .6s .08s ease both;}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--green);}
+.hero-desc{font-size:16.5px;color:var(--muted);line-height:1.75;font-weight:300;max-width:520px;margin-bottom:2.8rem;animation:up .6s .14s ease both;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:up .6s .2s ease both;}
+.btn-main{font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;background:var(--green);color:#fff;border:none;border-radius:7px;padding:13px 26px;text-decoration:none;cursor:none;transition:all .2s;display:inline-block;}
+.btn-main:hover{background:#094d3c;transform:translateY(-1px);}
+.btn-ghost{font-size:13.5px;color:var(--ink);font-weight:500;border:1.5px solid var(--border);border-radius:7px;padding:13px 26px;cursor:none;text-decoration:none;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--ink);}
+.hero-stats{display:flex;gap:3rem;margin-top:4.5rem;padding-top:2.5rem;border-top:1px solid var(--border);flex-wrap:wrap;animation:up .6s .26s ease both;}
+.stat-n{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;}
+.stat-n sup{font-size:1.2rem;color:var(--green);}
+.stat-l{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── SECTION ── */
+section{padding:7rem 3rem;}
+.s-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:.9rem;display:flex;align-items:center;gap:10px;}
+.s-eyebrow::before{content:'';width:22px;height:1.5px;background:var(--green);}
+.s-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.2vw,2.7rem);font-weight:800;line-height:1.06;letter-spacing:-.025em;}
+.s-title em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--green);}
+.s-body{font-size:15.5px;color:var(--muted);line-height:1.75;font-weight:300;max-width:520px;margin-top:.9rem;}
+
+/* ── WHY ── */
+.why-section{background:var(--paper);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3.5rem;}
+.why-list{display:flex;flex-direction:column;gap:1rem;}
+.why-item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color .2s,transform .2s;cursor:none;}
+.why-item:hover{border-color:rgba(15,110,86,.25);transform:translateX(6px);}
+.why-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
+.why-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;}
+.why-desc{font-size:13.5px;color:var(--muted);line-height:1.65;}
+.why-right{display:flex;flex-direction:column;gap:1.2rem;}
+.why-big{background:var(--ink);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;gap:.5rem;}
+.why-big-num{font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:var(--white);line-height:1;}
+.why-big-num span{color:#3db87a;}
+.why-big-label{font-size:14px;color:rgba(255,255,255,.35);}
+.why-small{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.75rem 2rem;}
+.why-small-num{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;line-height:1;}
+.why-small-label{font-size:13px;color:var(--muted);margin-top:5px;}
+
+/* ── LAYANAN ── */
+.layanan-section{background:var(--white);}
+.layanan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:3.5rem;}
+.layan-card{border:1.5px solid var(--border);border-radius:16px;padding:2.5rem;background:var(--white);transition:all .3s;cursor:none;position:relative;overflow:hidden;}
+.layan-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,110,86,.05),transparent);opacity:0;transition:opacity .3s;}
+.layan-card:hover{border-color:rgba(15,110,86,.25);transform:translateY(-4px);}
+.layan-card:hover::before{opacity:1;}
+.layan-card.featured{background:var(--ink);border-color:var(--ink);}
+.layan-icon{font-size:2.2rem;margin-bottom:1.2rem;}
+.layan-card h3{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:.6rem;line-height:1.2;}
+.layan-card.featured h3{color:var(--white);}
+.layan-card p{font-size:14px;color:var(--muted);line-height:1.7;}
+.layan-card.featured p{color:rgba(255,255,255,.4);}
+.layan-includes{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--border);list-style:none;display:flex;flex-direction:column;gap:7px;}
+.layan-card.featured .layan-includes{border-color:rgba(255,255,255,.08);}
+.layan-includes li{font-size:13.5px;color:var(--muted);display:flex;gap:9px;align-items:center;}
+.layan-card.featured .layan-includes li{color:rgba(255,255,255,.45);}
+.layan-includes li::before{content:'✓';color:var(--green);font-weight:700;font-size:12px;flex-shrink:0;}
+.layan-card.featured .layan-includes li::before{color:#3db87a;}
+.layan-tag{display:inline-block;font-size:10.5px;font-weight:600;background:var(--green-soft);color:var(--green);padding:3px 10px;border-radius:4px;margin-bottom:1rem;}
+
+/* ── PROSES ── */
+.proses-section{background:var(--cream);}
+.proses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:3.5rem;position:relative;}
+.proses-grid::before{content:'';position:absolute;top:27px;left:12%;right:12%;height:1px;background:var(--border);}
+.proc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 1rem;}
+.proc-n{width:54px;height:54px;border-radius:50%;background:var(--white);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:1.4rem;position:relative;z-index:1;transition:all .3s;cursor:none;}
+.proc:hover .proc-n{background:var(--green);color:#fff;border-color:var(--green);}
+.proc h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:.4rem;}
+.proc p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+
+/* ── HARGA ── */
+.harga-section{background:var(--white);}
+.harga-note{font-size:14px;color:var(--muted);margin-top:1rem;line-height:1.65;}
+.harga-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem;}
+.h-card{border:1.5px solid var(--border);border-radius:16px;padding:2.3rem;background:var(--white);position:relative;transition:transform .3s;}
+.h-card:hover{transform:translateY(-4px);}
+.h-card.featured{border-color:var(--green);background:var(--ink);color:var(--white);}
+.h-feat-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;padding:3px 14px;border-radius:100px;white-space:nowrap;letter-spacing:.06em;}
+.h-name{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:.9rem;}
+.h-card.featured .h-name{color:rgba(255,255,255,.3);}
+.h-price{font-family:'Syne',sans-serif;font-size:2.3rem;font-weight:800;line-height:1;margin-bottom:.3rem;}
+.h-period{font-size:14px;font-weight:400;color:var(--muted);}
+.h-card.featured .h-period{color:rgba(255,255,255,.3);}
+.h-sub{font-size:13px;color:var(--muted);margin-bottom:1.4rem;line-height:1.5;}
+.h-card.featured .h-sub{color:rgba(255,255,255,.35);}
+.h-div{border:none;border-top:1px solid var(--border);margin:1.4rem 0;}
+.h-card.featured .h-div{border-color:rgba(255,255,255,.08);}
+.h-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:1.8rem;}
+.h-feats li{font-size:13.5px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;}
+.h-card.featured .h-feats li{color:rgba(255,255,255,.5);}
+.h-feats li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px;}
+.h-card.featured .h-feats li::before{color:#3db87a;}
+.h-btn{display:block;text-align:center;text-decoration:none;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;border-radius:8px;padding:12px;cursor:none;transition:all .2s;}
+.h-btn-outline{border:1.5px solid var(--border);color:var(--ink);}
+.h-btn-outline:hover{border-color:var(--green);color:var(--green);}
+.h-btn-solid{background:var(--green);color:#fff;border:none;}
+.h-btn-solid:hover{background:#094d3c;box-shadow:0 5px 16px rgba(15,110,86,.28);}
+.h-btn-ghost{border:1.5px solid rgba(255,255,255,.15);color:#fff;}
+.h-btn-ghost:hover{border-color:rgba(255,255,255,.4);}
+.h-custom-note{font-size:12px;color:var(--muted);text-align:center;margin-top:1.5rem;font-style:italic;}
+
+/* ── SEGMEN ── */
+.segmen-section{background:var(--paper);}
+.segmen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem;}
+.seg-card{border:1.5px solid var(--border);border-radius:16px;padding:2.5rem;background:var(--white);transition:all .3s;cursor:none;}
+.seg-card:hover{border-color:rgba(15,110,86,.25);transform:translateY(-4px);}
+.seg-icon{font-size:2rem;margin-bottom:1rem;}
+.seg-card h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:.5rem;}
+.seg-card p{font-size:13.5px;color:var(--muted);line-height:1.7;}
+.seg-list{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--border);list-style:none;display:flex;flex-direction:column;gap:6px;}
+.seg-list li{font-size:13px;color:var(--muted);display:flex;gap:8px;}
+.seg-list li::before{content:'→';color:var(--green);font-weight:700;font-size:11px;margin-top:2px;flex-shrink:0;}
+
+/* ── TESTI ── */
+.testi-section{background:var(--cream);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem;}
+.t-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .3s;cursor:none;}
+.t-card:hover{border-color:rgba(15,110,86,.2);transform:translateY(-4px);}
+.t-stars{color:var(--green);font-size:12px;letter-spacing:3px;margin-bottom:.9rem;}
+.t-quote{font-size:14px;color:var(--ink);line-height:1.75;font-weight:300;margin-bottom:1.4rem;font-style:italic;}
+.t-author{display:flex;align-items:center;gap:11px;}
+.t-ava{width:38px;height:38px;border-radius:50%;background:rgba(15,110,86,.1);border:1.5px solid rgba(15,110,86,.15);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--green);}
+.t-name{font-size:14px;font-weight:500;}
+.t-biz{font-size:12px;color:var(--muted);}
+
+/* ── FAQ ── */
+.faq-section{background:var(--white);}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3.5rem;}
+.faq-list{display:flex;flex-direction:column;gap:0;}
+.faq-item{border-bottom:1px solid var(--border);padding:1.4rem 0;cursor:none;}
+.faq-q{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;}
+.faq-toggle{color:var(--green);font-size:20px;flex-shrink:0;transition:transform .3s;line-height:1;}
+.faq-a{font-size:13.5px;color:var(--muted);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .35s ease,margin .3s;}
+.faq-item.open .faq-a{max-height:200px;margin-top:.7rem;}
+.faq-item.open .faq-toggle{transform:rotate(45deg);}
+.faq-cta-box{background:var(--ink);border-radius:16px;padding:2.5rem;align-self:start;}
+.faq-cta-box h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--white);line-height:1.2;margin-bottom:.6rem;}
+.faq-cta-box p{font-size:13.5px;color:rgba(255,255,255,.35);line-height:1.7;margin-bottom:1.5rem;}
+.btn-green{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;background:var(--green);color:#fff;border:none;border-radius:8px;padding:13px;text-decoration:none;display:block;text-align:center;transition:all .2s;cursor:none;margin-bottom:.75rem;}
+.btn-green:hover{background:#094d3c;box-shadow:0 5px 16px rgba(15,110,86,.28);}
+.btn-wa{font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;display:block;text-align:center;transition:color .2s;}
+.btn-wa:hover{color:rgba(255,255,255,.75);}
+
+/* ── CTA ── */
+.cta-section{background:var(--green);padding:6rem 3rem;position:relative;overflow:hidden;}
+.cta-section::before{content:'F&F';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);font-family:'Syne',sans-serif;font-size:14rem;font-weight:800;color:rgba(255,255,255,.05);line-height:1;pointer-events:none;letter-spacing:-.04em;}
+.cta-inner{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;position:relative;}
+.cta-section h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.02em;}
+.cta-section h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+.cta-section p{font-size:15px;color:rgba(255,255,255,.5);margin-top:.9rem;line-height:1.65;max-width:460px;}
+.cta-btns{display:flex;flex-direction:column;gap:10px;align-items:flex-end;flex-shrink:0;}
+.btn-white{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;background:#fff;color:var(--green);border:none;border-radius:8px;padding:14px 30px;cursor:none;text-decoration:none;white-space:nowrap;transition:all .2s;}
+.btn-white:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.12);}
+.cta-note{font-size:12px;color:rgba(255,255,255,.4);white-space:nowrap;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 3rem;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.footer-brand{display:flex;flex-direction:column;gap:3px;}
+.footer-wm{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--white);}
+.footer-tagline{font-size:10px;color:rgba(255,255,255,.22);letter-spacing:.12em;text-transform:uppercase;margin-top:3px;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.28);line-height:1.65;max-width:260px;margin-top:.75rem;}
+.footer-col h4{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.25);text-transform:uppercase;margin-bottom:1.1rem;}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;margin-bottom:.6rem;transition:color .2s;}
+.footer-col a:hover{color:rgba(255,255,255,.75);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.18);}
+.footer-back{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;}
+.footer-back:hover{color:rgba(255,255,255,.6);}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}
+
+@media(max-width:860px){
+  .g-nav-inner{padding:.85rem 1.2rem;}
+  .g-units{display:none;}
+  section,.hero,.cta-section{padding-left:1.2rem;padding-right:1.2rem;}
+  h1{font-size:clamp(2.4rem,8vw,3.5rem);}
+  .why-grid{grid-template-columns:1fr;}
+  .layanan-grid{grid-template-columns:1fr;}
+  .proses-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+  .proses-grid::before{display:none;}
+  .harga-grid{grid-template-columns:1fr;}
+  .segmen-grid{grid-template-columns:1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .faq-grid{grid-template-columns:1fr;}
+  .cta-inner{grid-template-columns:1fr;}
+  .cta-btns{align-items:flex-start;}
+  .footer-top{grid-template-columns:1fr;}
+  footer{padding:2rem 1.2rem;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="g-nav">
+  <div class="g-nav-inner">
+    <a class="g-brand" href="../nagara-id/index.html">
+      <div class="g-wordmark"><span>N</span>agara Group</div>
+      <div class="g-sub">Indonesia</div>
+    </a>
+    <div class="g-breadcrumb">
+      <a href="../nagara-id/index.html">nagara.id</a>
+      <span class="g-breadcrumb-sep">/</span>
+      <span class="g-breadcrumb-current">Foam & Fold</span>
+    </div>
+    <div class="g-units">
+      <a class="g-unit-pill" href="../nagara-id/index.html">← Grup</a>
+      <div class="g-sep"></div>
+      <a class="g-unit-pill nadi" href="../nadi/index.html">NADI</a>
+      <span class="g-unit-pill active-foam">Foam & Fold</span>
+    </div>
+    <a class="g-cta" href="#kontak">Minta Penawaran</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-bg-text">F&F</div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge"><span class="badge-dot"></span> Nagara Laundry Solutions · Bandung</div>
+    <h1>Laundry profesional<br>untuk bisnis yang<br><em>tak punya waktu.</em></h1>
+    <p class="hero-desc">Sistem retainer bulanan untuk kost, hunian, dan klinik di Bandung. Pickup & delivery terjadwal, standar kebersihan tinggi, tanpa ribet.</p>
+    <div class="hero-actions">
+      <a class="btn-main" href="#harga">Lihat Paket</a>
+      <a class="btn-ghost" href="#kontak">Hubungi Kami</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">24<sup>hr</sup></div><div class="stat-l">Turnaround<br>standar kiloan</div></div>
+      <div><div class="stat-n">B2B</div><div class="stat-l">Fokus retainer<br>bisnis & institusi</div></div>
+      <div><div class="stat-n">Bdg</div><div class="stat-l">Area layanan<br>aktif saat ini</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KENAPA FOAM & FOLD ═══ -->
+<section class="why-section">
+  <div class="rv"><div class="s-eyebrow">Kenapa Foam & Fold</div><h2 class="s-title">Lebih dari sekadar<br><em>jasa cuci biasa.</em></h2></div>
+  <div class="why-grid rv">
+    <div class="why-list">
+      <div class="why-item"><div class="why-icon">📦</div><div><div class="why-title">Sistem Retainer, Bukan Per-order</div><div class="why-desc">Satu kontrak bulanan. Tidak perlu repot order setiap kali — jadwal sudah terjadwal rutin.</div></div></div>
+      <div class="why-item"><div class="why-icon">🚐</div><div><div class="why-title">Pickup & Delivery Terjadwal</div><div class="why-desc">Kami yang jemput dan antar sesuai jadwal yang disepakati. Tanpa biaya tambahan dalam area layanan.</div></div></div>
+      <div class="why-item"><div class="why-icon">✅</div><div><div class="why-title">Standar Kebersihan Terverifikasi</div><div class="why-desc">Proses cuci dengan deterjen berkualitas, suhu tepat, dan QC sebelum delivery untuk setiap cucian.</div></div></div>
+      <div class="why-item"><div class="why-icon">📋</div><div><div class="why-title">Kontrak & Laporan Jelas</div><div class="why-desc">Ada kontrak formal, laporan penggunaan bulanan, dan tagihan yang transparan untuk pembukuan bisnis kamu.</div></div></div>
+    </div>
+    <div class="why-right">
+      <div class="why-big"><div class="why-big-num">20<span>+</span></div><div class="why-big-label">Klien B2B aktif di Bandung (target 6 bulan pertama)</div></div>
+      <div class="why-small"><div class="why-small-num">24 jam</div><div class="why-small-label">Rata-rata turnaround cucian kiloan reguler</div></div>
+      <div class="why-small"><div class="why-small-num">100%</div><div class="why-small-label">Klien difokuskan pada segmen B2B & institusi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LAYANAN ═══ -->
+<section class="layanan-section" id="layanan">
+  <div class="rv"><div class="s-eyebrow">Layanan</div><h2 class="s-title">Solusi untuk berbagai<br>kebutuhan <em>bisnis.</em></h2><p class="s-body">Setiap paket dirancang untuk segmen spesifik dengan kebutuhan yang berbeda — dari kost mahasiswa hingga fasilitas medis.</p></div>
+  <div class="layanan-grid rv">
+    <div class="layan-card">
+      <span class="layan-tag">Hunian & Kost</span>
+      <div class="layan-icon">🏠</div>
+      <h3>Paket Kost & Hunian</h3>
+      <p>Solusi laundry bulanan untuk pengelola kost dan hunian. Kapasitas fleksibel, jadwal rutin, cocok untuk kost mahasiswa hingga apartemen.</p>
+      <ul class="layan-includes">
+        <li>Pickup & delivery 2–3× per minggu</li>
+        <li>Cuci, keringkan, lipat rapi</li>
+        <li>Pilihan express 12 jam (+biaya)</li>
+        <li>Laporan cucian bulanan</li>
+        <li>Kontrak bulanan fleksibel</li>
+      </ul>
+    </div>
+    <div class="layan-card featured">
+      <span class="layan-tag" style="background:rgba(61,184,122,.12);color:#3db87a;">Medis & Klinik</span>
+      <div class="layan-icon">🏥</div>
+      <h3 style="color:var(--white)">Paket Klinik & Fasilitas Kesehatan</h3>
+      <p>Penanganan linen medis dengan standar kebersihan lebih ketat — termasuk APD, bed cover, baju pasien, dan handuk klinik.</p>
+      <ul class="layan-includes">
+        <li>Cuci suhu tinggi (60–90°C)</li>
+        <li>Pemisahan linen medis & umum</li>
+        <li>Kontrak formal + SLA tertulis</li>
+        <li>Jadwal pickup harian (hari kerja)</li>
+        <li>Laporan & dokumentasi penggunaan</li>
+      </ul>
+    </div>
+    <div class="layan-card">
+      <span class="layan-tag">Bisnis & Komersial</span>
+      <div class="layan-icon">🏨</div>
+      <h3>Paket Bisnis (Guest House, Salon, dsb)</h3>
+      <p>Untuk bisnis yang punya kebutuhan linen rutin — handuk salon, seprai guest house, seragam karyawan, dan lainnya.</p>
+      <ul class="layan-includes">
+        <li>Volume fleksibel per bulan</li>
+        <li>Packaging rapi siap pakai</li>
+        <li>Jadwal dan volume bisa dikustomisasi</li>
+        <li>Tagihan bulanan terpusat</li>
+      </ul>
+    </div>
+    <div class="layan-card">
+      <span class="layan-tag">Kiloan Reguler</span>
+      <div class="layan-icon">👕</div>
+      <h3>Layanan Kiloan Walk-in</h3>
+      <p>Untuk pelanggan individual — mahasiswa, pekerja kantoran, dan warga sekitar yang butuh laundry kiloan cepat dan berkualitas.</p>
+      <ul class="layan-includes">
+        <li>Harga per kg transparan</li>
+        <li>Turnaround 24 jam standar</li>
+        <li>Pilihan express 6–12 jam</li>
+        <li>Antar jemput area terdekat</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROSES ═══ -->
+<section class="proses-section rv">
+  <div class="s-eyebrow">Cara Kerja</div>
+  <h2 class="s-title">Mulai layanan dalam<br><em>4 langkah mudah.</em></h2>
+  <div class="proses-grid">
+    <div class="proc"><div class="proc-n">01</div><h4>Hubungi Kami</h4><p>Ceritakan kebutuhan dan volume cucian bisnis kamu melalui WA atau form kontak.</p></div>
+    <div class="proc"><div class="proc-n">02</div><h4>Survey & Penawaran</h4><p>Tim kami datang untuk survey kebutuhan dan menyusun penawaran yang sesuai.</p></div>
+    <div class="proc"><div class="proc-n">03</div><h4>Tanda Tangan Kontrak</h4><p>Sepakati paket, jadwal, dan harga. Kontrak formal disiapkan untuk keamanan kedua pihak.</p></div>
+    <div class="proc"><div class="proc-n">04</div><h4>Mulai Layanan</h4><p>Pickup pertama dijadwalkan dan layanan berjalan sesuai kesepakatan secara otomatis.</p></div>
+  </div>
+</section>
+
+<!-- ═══ HARGA ═══ -->
+<section class="harga-section" id="harga">
+  <div class="rv">
+    <div class="s-eyebrow">Paket Harga</div>
+    <h2 class="s-title">Harga tetap, kualitas<br><em>tidak berkompromi.</em></h2>
+    <p class="harga-note">Semua harga di bawah adalah estimasi. Harga final disesuaikan berdasarkan volume, frekuensi pickup, dan lokasi. Hubungi kami untuk penawaran khusus.</p>
+  </div>
+  <div class="harga-grid rv">
+    <div class="h-card">
+      <div class="h-name">STARTER</div>
+      <div class="h-price">Rp 800rb <span class="h-period">/bln</span></div>
+      <div class="h-sub">Cocok untuk kost kecil atau individu aktif</div>
+      <hr class="h-div">
+      <ul class="h-feats">
+        <li>Hingga 30 kg/bulan</li>
+        <li>Pickup 2× per minggu</li>
+        <li>Cuci, keringkan, lipat</li>
+        <li>Turnaround 24 jam</li>
+      </ul>
+      <a class="h-btn h-btn-outline" href="#kontak">Hubungi Kami</a>
+    </div>
+    <div class="h-card featured">
+      <div class="h-feat-badge">PALING POPULER</div>
+      <div class="h-name">GROWTH</div>
+      <div class="h-price">Rp 2jt <span class="h-period">/bln</span></div>
+      <div class="h-sub">Untuk kost 10–20 kamar atau klinik kecil</div>
+      <hr class="h-div">
+      <ul class="h-feats">
+        <li>Hingga 80 kg/bulan</li>
+        <li>Pickup 3× per minggu</li>
+        <li>Cuci, keringkan, lipat, packaging</li>
+        <li>Turnaround 24 jam standar</li>
+        <li>Laporan bulanan digital</li>
+        <li>Kontrak 3 bulan (bisa perpanjang)</li>
+      </ul>
+      <a class="h-btn h-btn-solid" href="#kontak">Pilih Paket Ini</a>
+    </div>
+    <div class="h-card">
+      <div class="h-name">ENTERPRISE</div>
+      <div class="h-price">Custom</div>
+      <div class="h-sub">Untuk klinik, guest house, atau bisnis volume tinggi</div>
+      <hr class="h-div">
+      <ul class="h-feats">
+        <li>Volume tidak terbatas</li>
+        <li>Pickup harian (hari kerja)</li>
+        <li>SLA tertulis & kontrak formal</li>
+        <li>Dedicated PIC dari tim kami</li>
+        <li>Laporan & dokumentasi lengkap</li>
+      </ul>
+      <a class="h-btn h-btn-outline" href="#kontak">Minta Penawaran</a>
+    </div>
+  </div>
+  <p class="h-custom-note">Harga di luar area Bandung kota akan menyesuaikan jarak. Hubungi kami untuk diskusi lebih lanjut.</p>
+</section>
+
+<!-- ═══ SEGMEN ═══ -->
+<section class="segmen-section">
+  <div class="rv"><div class="s-eyebrow">Untuk Siapa</div><h2 class="s-title">Kami melayani berbagai<br>jenis <em>bisnis.</em></h2></div>
+  <div class="segmen-grid">
+    <div class="seg-card rv"><div class="seg-icon">🏠</div><h3>Pengelola Kost</h3><p>Pemilik kost mahasiswa dan boarding house yang butuh laundry rutin tanpa repot manage sendiri.</p><ul class="seg-list"><li>Kost 5 kamar ke atas</li><li>Jadwal fleksibel</li><li>Tagihan bulanan terpusat</li></ul></div>
+    <div class="seg-card rv d1"><div class="seg-icon">🏥</div><h3>Klinik & Fasilitas Medis</h3><p>Klinik umum, klinik kecantikan, dan fasilitas kesehatan yang butuh standar higienitas linen lebih tinggi.</p><ul class="seg-list"><li>Cuci suhu tinggi</li><li>Pemisahan linen medis</li><li>Kontrak formal dengan SLA</li></ul></div>
+    <div class="seg-card rv d2"><div class="seg-icon">🏨</div><h3>Hospitality & Bisnis Lain</h3><p>Guest house, salon, spa, dan bisnis lain yang punya kebutuhan laundry linen atau seragam secara rutin.</p><ul class="seg-list"><li>Volume dan jadwal custom</li><li>Packaging siap pakai</li><li>Penawaran khusus volume tinggi</li></ul></div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONI ═══ -->
+<section class="testi-section">
+  <div class="rv"><div class="s-eyebrow">Testimoni</div><h2 class="s-title">Kata klien yang<br><em>sudah bergabung.</em></h2></div>
+  <div class="testi-grid">
+    <div class="t-card rv"><div class="t-stars">★★★★★</div><p class="t-quote">"Sebelumnya saya kelola laundry sendiri di kost, ribet banget. Sejak pakai Foam & Fold jadi lebih fokus ke hal lain yang penting."</p><div class="t-author"><div class="t-ava">DW</div><div><div class="t-name">Dewi Wulandari</div><div class="t-biz">Pemilik Kost 18 Kamar · Cisitu, Bandung</div></div></div></div>
+    <div class="t-card rv d1"><div class="t-stars">★★★★★</div><p class="t-quote">"Untuk klinik kami, standar kebersihan linen itu krusial. Foam & Fold paham itu dan hasilnya konsisten setiap pengiriman."</p><div class="t-author"><div class="t-ava">AR</div><div><div class="t-name">dr. Ahmad Rizal</div><div class="t-biz">Klinik Pratama · Setiabudi, Bandung</div></div></div></div>
+    <div class="t-card rv d2"><div class="t-stars">★★★★★</div><p class="t-quote">"Harganya masuk akal untuk kualitasnya. Sudah 4 bulan pakai dan belum pernah ada keterlambatan delivery."</p><div class="t-author"><div class="t-ava">HS</div><div><div class="t-name">Hendra Santoso</div><div class="t-biz">Pemilik Guest House · Dago, Bandung</div></div></div></div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section">
+  <div class="rv"><div class="s-eyebrow">FAQ</div><h2 class="s-title">Pertanyaan yang<br><em>sering ditanyakan.</em></h2></div>
+  <div class="faq-grid rv">
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Apakah ada minimal kontrak?<span class="faq-toggle">+</span></div><div class="faq-a">Kontrak minimal 1 bulan untuk paket Starter dan Growth. Kami rekomendasikan kontrak 3 bulan untuk harga yang lebih stabil dan prioritas jadwal pickup.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Berapa area coverage saat ini?<span class="faq-toggle">+</span></div><div class="faq-a">Saat ini kami melayani area Bandung kota dan sekitarnya dalam radius ±15 km dari outlet. Hubungi kami untuk konfirmasi area spesifik kamu.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Bagaimana jika ada cucian yang hilang atau rusak?<span class="faq-toggle">+</span></div><div class="faq-a">Semua cucian terdokumentasi saat pickup. Jika ada kerusakan atau kehilangan yang terbukti akibat kelalaian kami, akan ada kompensasi sesuai perjanjian kontrak.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Apakah bisa request jadwal pickup tambahan?<span class="faq-toggle">+</span></div><div class="faq-a">Bisa, dengan pemberitahuan minimal 24 jam sebelumnya. Pickup tambahan di luar jadwal reguler mungkin dikenakan biaya tambahan tergantung paket.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Apakah tersedia layanan express?<span class="faq-toggle">+</span></div><div class="faq-a">Tersedia layanan express 6–12 jam dengan biaya tambahan. Ketersediaan tergantung kapasitas harian — hubungi kami untuk konfirmasi.</div></div>
+    </div>
+    <div class="faq-cta-box">
+      <h3>Masih ada pertanyaan?</h3>
+      <p>Tim Foam & Fold siap membantu kamu menemukan paket yang paling sesuai dengan kebutuhan bisnis.</p>
+      <a class="btn-green" href="https://wa.me/6281234567890">💬 Chat via WhatsApp</a>
+      <a class="btn-wa" href="mailto:laundry@nagara.id">✉️ laundry@nagara.id</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section" id="kontak">
+  <div class="cta-inner rv">
+    <div>
+      <h2>Mulai berlangganan<br>Foam & <em>Fold</em> hari ini.</h2>
+      <p>Konsultasi gratis, survey lokasi gratis. Kami datang ke tempat kamu untuk kenali kebutuhannya dulu.</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn-white" href="https://wa.me/6281234567890">💬 WhatsApp Sekarang →</a>
+      <span class="cta-note">Bandung & sekitarnya · Senin–Sabtu</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-wm">Foam & Fold</div>
+      <div class="footer-tagline">Nagara Laundry Solutions</div>
+      <p class="footer-desc">Sub unit dari Nagara Group Indonesia — Bandung, Jawa Barat.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <a href="#layanan">Paket Kost & Hunian</a>
+      <a href="#layanan">Paket Klinik</a>
+      <a href="#layanan">Paket Bisnis</a>
+      <a href="#layanan">Kiloan Walk-in</a>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <a href="#harga">Harga</a>
+      <a href="#segmen">Untuk Siapa</a>
+      <a href="#kontak">Hubungi Kami</a>
+      <a href="https://wa.me/6281234567890">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Foam & Fold — Bagian dari Nagara Group Indonesia</div>
+    <a class="footer-back" href="../nagara-id/index.html">← Kembali ke nagara.id</a>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function l(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(l);})();
+document.querySelectorAll('a,button,.why-item,.layan-card,.seg-card,.t-card,.faq-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';curR.style.width='42px';curR.style.height='42px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='9px';cur.style.height='9px';curR.style.width='30px';curR.style.height='30px';});
+});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+function toggleFaq(el){const isOpen=el.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!isOpen)el.classList.add('open');}
+</script>
+</body>
+</html>

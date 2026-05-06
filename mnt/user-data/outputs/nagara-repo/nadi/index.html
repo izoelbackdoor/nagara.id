@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NADI — Nagara Digital Lab Indonesia</title>
+<meta name="description" content="NADI adalah lab digital yang membantu bisnis tumbuh melalui AI content, automation, website, chatbot, iklan, dan pelatihan AI.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0a;--paper:#f5f2ea;--cream:#ede9db;--white:#faf9f6;
+  --blue:#185fa5;--blue-soft:rgba(24,95,165,.07);
+  --red:#c8382a;--muted:#7c7c70;--border:rgba(12,12,10,.1);
+  --accent:#185fa5;--accent-soft:rgba(24,95,165,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.cur,.cur-r{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border-radius:50%;}
+.cur{width:9px;height:9px;background:var(--blue);transition:width .18s,height .18s;}
+.cur-r{width:30px;height:30px;border:1.5px solid rgba(24,95,165,.3);z-index:9998;transition:all .2s cubic-bezier(.16,1,.3,1);}
+@media(hover:none){.cur,.cur-r{display:none;}}
+
+/* ── GLOBAL NAV ── */
+.g-nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(245,242,234,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.g-nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.85rem 3rem;gap:2rem;}
+.g-brand{text-decoration:none;display:flex;flex-direction:column;gap:1px;}
+.g-wordmark{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.01em;line-height:1;}
+.g-wordmark span{color:var(--red);}
+.g-sub{font-size:9px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;}
+.g-breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:12px;color:var(--muted);}
+.g-breadcrumb a{color:var(--muted);text-decoration:none;transition:color .2s;}
+.g-breadcrumb a:hover{color:var(--ink);}
+.g-breadcrumb-sep{opacity:.4;}
+.g-breadcrumb-current{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--blue);}
+.g-units{display:flex;gap:.25rem;align-items:center;}
+.g-unit-pill{font-size:12px;font-weight:500;padding:6px 14px;border-radius:100px;text-decoration:none;border:1px solid var(--border);color:var(--muted);transition:all .2s;white-space:nowrap;}
+.g-unit-pill:hover{border-color:rgba(12,12,10,.25);color:var(--ink);}
+.g-unit-pill.active-nadi{background:var(--blue);color:#fff;border-color:var(--blue);}
+.g-unit-pill.foam:hover{border-color:#0f6e56;color:#0f6e56;}
+.g-unit-pill.coming{opacity:.4;cursor:default;pointer-events:none;}
+.g-sep{width:1px;height:18px;background:var(--border);margin:0 .25rem;}
+.g-cta{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:6px;padding:9px 18px;text-decoration:none;cursor:none;transition:background .2s;white-space:nowrap;}
+.g-cta:hover{background:#0c447c;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:9rem 3rem 5rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:72px 72px;opacity:.4;mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.5) 35%,rgba(0,0,0,.5) 75%,transparent);}
+.hero-bg-text{position:absolute;bottom:-1rem;right:0;font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(140px,18vw,240px);color:rgba(24,95,165,.04);line-height:1;pointer-events:none;user-select:none;letter-spacing:-.04em;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(24,95,165,.08);border:1px solid rgba(24,95,165,.18);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:600;color:var(--blue);letter-spacing:.06em;margin-bottom:1.8rem;animation:up .6s ease both;}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);animation:blink 2s infinite;}
+h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,6vw,5.4rem);font-weight:800;line-height:.96;letter-spacing:-.03em;margin-bottom:1.8rem;max-width:760px;animation:up .6s .08s ease both;}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--blue);}
+.hero-desc{font-size:16.5px;color:var(--muted);line-height:1.75;font-weight:300;max-width:520px;margin-bottom:2.8rem;animation:up .6s .14s ease both;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:up .6s .2s ease both;}
+.btn-main{font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;background:var(--blue);color:#fff;border:none;border-radius:7px;padding:13px 26px;text-decoration:none;cursor:none;transition:all .2s;display:inline-block;}
+.btn-main:hover{background:#0c447c;transform:translateY(-1px);}
+.btn-ghost{font-size:13.5px;color:var(--ink);font-weight:500;border:1.5px solid var(--border);border-radius:7px;padding:13px 26px;cursor:none;text-decoration:none;transition:all .2s;}
+.btn-ghost:hover{border-color:var(--ink);}
+.hero-stats{display:flex;gap:3rem;margin-top:4.5rem;padding-top:2.5rem;border-top:1px solid var(--border);flex-wrap:wrap;animation:up .6s .26s ease both;}
+.stat-n{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;}
+.stat-n sup{font-size:1.2rem;color:var(--blue);}
+.stat-l{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.85rem 0;background:var(--ink);}
+.ticker-track{display:flex;gap:3rem;width:max-content;animation:tick 28s linear infinite;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.3);white-space:nowrap;display:flex;align-items:center;gap:2.5rem;text-transform:uppercase;}
+.ticker-item::after{content:'✦';color:#378add;font-size:8px;}
+
+/* ── SECTION ── */
+section{padding:7rem 3rem;}
+.s-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:.9rem;display:flex;align-items:center;gap:10px;}
+.s-eyebrow::before{content:'';width:22px;height:1.5px;background:var(--blue);}
+.s-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.2vw,2.7rem);font-weight:800;line-height:1.06;letter-spacing:-.025em;}
+.s-title em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--blue);}
+.s-body{font-size:15.5px;color:var(--muted);line-height:1.75;font-weight:300;max-width:520px;margin-top:.9rem;}
+
+/* ── SERVICES ── */
+.services-section{background:var(--white);}
+.services-intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:3.5rem;}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.svc{background:var(--white);padding:2rem 1.8rem;transition:background .22s;cursor:none;position:relative;}
+.svc:hover{background:var(--paper);}
+.svc-num{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);margin-bottom:1rem;}
+.svc-icon{font-size:22px;margin-bottom:.8rem;display:block;}
+.svc h4{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:.5rem;line-height:1.2;}
+.svc p{font-size:13px;color:var(--muted);line-height:1.65;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:1.1rem;}
+.svc-tag{font-size:10px;font-weight:600;letter-spacing:.04em;background:rgba(24,95,165,.07);color:var(--blue);padding:3px 9px;border-radius:4px;}
+.svc-arrow{position:absolute;top:1.6rem;right:1.6rem;font-size:14px;color:var(--border);transition:color .2s,transform .2s;}
+.svc:hover .svc-arrow{color:var(--blue);transform:translate(3px,-3px);}
+
+/* ── PROCESS ── */
+.process-section{background:var(--cream);}
+.process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:3.5rem;position:relative;}
+.process-grid::before{content:'';position:absolute;top:27px;left:10%;right:10%;height:1px;background:var(--border);}
+.proc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 .75rem;}
+.proc-n{width:54px;height:54px;border-radius:50%;background:var(--white);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:1.4rem;position:relative;z-index:1;transition:all .3s;cursor:none;}
+.proc:hover .proc-n{background:var(--blue);color:#fff;border-color:var(--blue);}
+.proc h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:.4rem;}
+.proc p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+
+/* ── SEGMEN ── */
+.segmen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem;}
+.seg-card{border:1.5px solid var(--border);border-radius:16px;padding:2.5rem;background:var(--white);transition:all .3s;cursor:none;position:relative;overflow:hidden;}
+.seg-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(24,95,165,.04),transparent);opacity:0;transition:opacity .3s;}
+.seg-card:hover{border-color:rgba(24,95,165,.25);transform:translateY(-4px);}
+.seg-card:hover::before{opacity:1;}
+.seg-icon{font-size:1.8rem;margin-bottom:1rem;}
+.seg-card h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:.5rem;}
+.seg-card p{font-size:13.5px;color:var(--muted);line-height:1.7;}
+.seg-list{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid var(--border);list-style:none;display:flex;flex-direction:column;gap:6px;}
+.seg-list li{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.seg-list li::before{content:'→';color:var(--blue);font-weight:700;font-size:11px;}
+
+/* ── AKADEMI ── */
+.akademi-section{background:var(--ink);padding:7rem 3rem;}
+.akademi-section .s-eyebrow{color:rgba(55,138,221,.7);}
+.akademi-section .s-eyebrow::before{background:#378add;}
+.akademi-section .s-title{color:var(--white);}
+.akademi-section .s-body{color:rgba(245,242,234,.35);}
+.akademi-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3.5rem;align-items:start;}
+.kursus-list{display:flex;flex-direction:column;gap:.85rem;}
+.kursus-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1.25rem 1.5rem;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s;cursor:none;}
+.kursus-card:hover{border-color:rgba(55,138,221,.3);}
+.k-icon{width:42px;height:42px;border-radius:10px;background:rgba(55,138,221,.12);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.k-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.k-meta{font-size:12px;color:rgba(255,255,255,.3);}
+.k-badge{display:inline-block;font-size:10px;font-weight:700;background:rgba(55,138,221,.15);color:#5b9ef7;padding:2px 9px;border-radius:4px;margin-top:5px;}
+.akademi-right{display:flex;flex-direction:column;gap:1.1rem;}
+.a-stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.75rem 2rem;}
+.a-stat-num{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:var(--white);line-height:1;}
+.a-stat-num span{color:#378add;}
+.a-stat-label{font-size:13px;color:rgba(255,255,255,.35);margin-top:5px;}
+.a-benefits{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:1.4rem;}
+.a-benefits li{font-size:13.5px;color:rgba(255,255,255,.5);display:flex;gap:10px;}
+.a-benefits li::before{content:'✦';color:#378add;font-size:9px;margin-top:4px;flex-shrink:0;}
+.btn-blue{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:13px;text-decoration:none;display:block;text-align:center;transition:all .2s;cursor:none;}
+.btn-blue:hover{background:#0c447c;box-shadow:0 5px 18px rgba(24,95,165,.3);}
+
+/* ── PRICING ── */
+.pricing-section{background:var(--white);}
+.pricing-tabs{display:flex;gap:0;border:1.5px solid var(--border);border-radius:8px;width:fit-content;margin:2rem 0 2.8rem;overflow:hidden;}
+.p-tab{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:600;padding:9px 20px;cursor:none;border:none;background:transparent;color:var(--muted);transition:all .2s;}
+.p-tab.active{background:var(--ink);color:var(--white);}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.p-card{border:1.5px solid var(--border);border-radius:16px;padding:2.3rem;background:var(--white);position:relative;transition:transform .3s;}
+.p-card:hover{transform:translateY(-4px);}
+.p-card.featured{border-color:var(--blue);background:var(--ink);color:var(--white);}
+.p-feat-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;padding:3px 14px;border-radius:100px;white-space:nowrap;letter-spacing:.06em;}
+.p-name{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:.9rem;}
+.p-card.featured .p-name{color:rgba(255,255,255,.3);}
+.p-price{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;margin-bottom:.4rem;}
+.p-period{font-size:15px;font-weight:400;color:var(--muted);}
+.p-card.featured .p-period{color:rgba(255,255,255,.3);}
+.p-sub{font-size:13px;color:var(--muted);margin-bottom:1.4rem;}
+.p-card.featured .p-sub{color:rgba(255,255,255,.35);}
+.p-div{border:none;border-top:1px solid var(--border);margin:1.4rem 0;}
+.p-card.featured .p-div{border-color:rgba(255,255,255,.08);}
+.p-feats{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:1.8rem;}
+.p-feats li{font-size:13.5px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;}
+.p-card.featured .p-feats li{color:rgba(255,255,255,.55);}
+.p-feats li::before{content:'✓';color:var(--blue);font-weight:700;flex-shrink:0;margin-top:1px;}
+.p-btn{display:block;text-align:center;text-decoration:none;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;border-radius:8px;padding:12px;cursor:none;transition:all .2s;}
+.p-btn-outline{border:1.5px solid var(--border);color:var(--ink);}
+.p-btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+.p-btn-solid{background:var(--blue);color:#fff;border:none;}
+.p-btn-solid:hover{background:#0c447c;box-shadow:0 5px 16px rgba(24,95,165,.28);}
+.p-btn-ghost{border:1.5px solid rgba(255,255,255,.15);color:#fff;}
+.p-btn-ghost:hover{border-color:rgba(255,255,255,.4);}
+
+/* ── TESTI ── */
+.testi-section{background:var(--cream);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem;}
+.t-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .3s;cursor:none;}
+.t-card:hover{border-color:rgba(24,95,165,.2);transform:translateY(-4px);}
+.t-stars{color:var(--blue);font-size:12px;letter-spacing:3px;margin-bottom:.9rem;}
+.t-quote{font-size:14px;color:var(--ink);line-height:1.75;font-weight:300;margin-bottom:1.4rem;font-style:italic;}
+.t-author{display:flex;align-items:center;gap:11px;}
+.t-ava{width:38px;height:38px;border-radius:50%;background:rgba(24,95,165,.1);border:1.5px solid rgba(24,95,165,.15);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:var(--blue);}
+.t-name{font-size:14px;font-weight:500;}
+.t-biz{font-size:12px;color:var(--muted);}
+
+/* ── CTA FINAL ── */
+.cta-section{background:var(--blue);padding:6rem 3rem;position:relative;overflow:hidden;}
+.cta-section::before{content:'NADI';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);font-family:'Syne',sans-serif;font-size:14rem;font-weight:800;color:rgba(255,255,255,.05);line-height:1;pointer-events:none;letter-spacing:-.04em;}
+.cta-inner{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;position:relative;}
+.cta-section h2{font-family:'Syne',sans-serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.02em;}
+.cta-section h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;}
+.cta-section p{font-size:15px;color:rgba(255,255,255,.55);margin-top:.9rem;line-height:1.65;max-width:480px;}
+.cta-btns{display:flex;flex-direction:column;gap:10px;align-items:flex-end;flex-shrink:0;}
+.btn-white{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;background:#fff;color:var(--blue);border:none;border-radius:8px;padding:14px 30px;cursor:none;text-decoration:none;white-space:nowrap;transition:all .2s;}
+.btn-white:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.15);}
+.cta-wa{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;white-space:nowrap;}
+.cta-wa:hover{color:rgba(255,255,255,.85);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 3rem;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+.footer-brand{display:flex;flex-direction:column;gap:3px;}
+.footer-wm{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--white);}
+.footer-tagline{font-size:10px;color:rgba(255,255,255,.22);letter-spacing:.12em;text-transform:uppercase;margin-top:3px;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.28);line-height:1.65;max-width:260px;margin-top:.75rem;}
+.footer-col h4{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.25);text-transform:uppercase;margin-bottom:1.1rem;}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;margin-bottom:.6rem;transition:color .2s;}
+.footer-col a:hover{color:rgba(255,255,255,.75);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.18);}
+.footer-back{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;}
+.footer-back:hover{color:rgba(255,255,255,.6);}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}
+
+@media(max-width:860px){
+  .g-nav-inner{padding:.85rem 1.2rem;}
+  .g-units{display:none;}
+  section,.hero,.akademi-section,.pricing-section,.testi-section,.cta-section{padding-left:1.2rem;padding-right:1.2rem;}
+  h1{font-size:clamp(2.4rem,8vw,3.5rem);}
+  .services-intro{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .process-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+  .process-grid::before{display:none;}
+  .segmen-grid{grid-template-columns:1fr;}
+  .akademi-grid{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .cta-inner{grid-template-columns:1fr;}
+  .cta-btns{align-items:flex-start;}
+  .footer-top{grid-template-columns:1fr;}
+  footer{padding:2rem 1.2rem;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- ═══ GLOBAL NAV ═══ -->
+<nav class="g-nav">
+  <div class="g-nav-inner">
+    <a class="g-brand" href="../nagara-id/index.html">
+      <div class="g-wordmark"><span>N</span>agara Group</div>
+      <div class="g-sub">Indonesia</div>
+    </a>
+    <div class="g-breadcrumb">
+      <a href="../nagara-id/index.html">nagara.id</a>
+      <span class="g-breadcrumb-sep">/</span>
+      <span class="g-breadcrumb-current">NADI</span>
+    </div>
+    <div class="g-units">
+      <a class="g-unit-pill" href="../nagara-id/index.html">← Grup</a>
+      <div class="g-sep"></div>
+      <span class="g-unit-pill active-nadi">NADI</span>
+      <a class="g-unit-pill foam" href="../laundry/index.html">Foam & Fold</a>
+    </div>
+    <a class="g-cta" href="#kontak">Konsultasi Gratis</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-bg-text">NADI</div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge"><span class="badge-dot"></span> Nagara Digital Lab Indonesia</div>
+    <h1>Teknologi AI untuk<br>bisnis yang ingin<br><em>tumbuh.</em></h1>
+    <p class="hero-desc">Dari konten harian sampai otomasi penuh — NADI hadir sebagai mitra digital yang memahami UMKM, startup, dan korporat Indonesia.</p>
+    <div class="hero-actions">
+      <a class="btn-main" href="#layanan">Lihat 8 Layanan</a>
+      <a class="btn-ghost" href="#kontak">Konsultasi Gratis</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">8<sup>+</sup></div><div class="stat-l">Lini layanan<br>digital & AI</div></div>
+      <div><div class="stat-n">24<sup>hr</sup></div><div class="stat-l">Delivery<br>konten pertama</div></div>
+      <div><div class="stat-n">3×</div><div class="stat-l">Rata-rata<br>peningkatan engagement</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">AI Content</span><span class="ticker-item">Automation</span><span class="ticker-item">Website Pro</span><span class="ticker-item">Chatbot WA</span><span class="ticker-item">Paid Ads</span><span class="ticker-item">NADI Akademi</span><span class="ticker-item">Konsultasi Digital</span><span class="ticker-item">Visual Branding</span>
+    <span class="ticker-item">AI Content</span><span class="ticker-item">Automation</span><span class="ticker-item">Website Pro</span><span class="ticker-item">Chatbot WA</span><span class="ticker-item">Paid Ads</span><span class="ticker-item">NADI Akademi</span><span class="ticker-item">Konsultasi Digital</span><span class="ticker-item">Visual Branding</span>
+  </div>
+</div>
+
+<!-- ═══ LAYANAN ═══ -->
+<section class="services-section" id="layanan">
+  <div class="services-intro rv">
+    <div><div class="s-eyebrow">8 Lini Layanan</div><h2 class="s-title">Semua yang bisnis modern<br>butuhkan, <em>satu atap.</em></h2></div>
+    <p class="s-body">Setiap layanan dirancang saling melengkapi — mulai membangun kehadiran digital, mengotomasi proses, hingga mencetak SDM yang paham AI.</p>
+  </div>
+  <div class="services-grid rv">
+    <div class="svc"><div class="svc-num">01</div><span class="svc-icon">✍️</span><h4>AI Content Studio</h4><p>Produksi massal caption, artikel SEO, video script, newsletter — kecepatan AI, kurasi editorial tim NADI.</p><div class="svc-tags"><span class="svc-tag">Instagram</span><span class="svc-tag">TikTok</span><span class="svc-tag">Blog</span></div><div class="svc-arrow">↗</div></div>
+    <div class="svc"><div class="svc-num">02</div><span class="svc-icon">⚙️</span><h4>AI Automation</h4><p>Otomasi proses bisnis dengan n8n, Make.com, Zapier. Pipeline data, laporan otomatis, integrasi antar sistem.</p><div class="svc-tags"><span class="svc-tag">n8n</span><span class="svc-tag">Make.com</span><span class="svc-tag">Zapier</span></div><div class="svc-arrow">↗</div></div>
+    <div class="svc"><div class="svc-num">03</div><span class="svc-icon">🌐</span><h4>Website Profesional</h4><p>Company profile, landing page, toko online — cepat, mobile-friendly, dan SEO-ready.</p><div class="svc-tags"><span class="svc-tag">Landing Page</span><span class="svc-tag">E-commerce</span></div><div class="svc-arrow">↗</div></div>
+    <div class="svc"><div class="svc-num">04</div><span class="svc-icon">🤖</span><h4>Chatbot WA & Web</h4><p>Chatbot AI yang merespons 24/7, menjawab pertanyaan, dan mengkualifikasi prospek otomatis.</p><div class="svc-tags"><span class="svc-tag">WhatsApp</span><span class="svc-tag">Website</span></div><div class="svc-arrow">↗</div></div>
+    <div class="svc"><div class="svc-num">05</div><span class="svc-icon">📣</span><h4>Iklan & Paid Ads</h4><p>Manajemen Meta Ads, Google Ads, TikTok Ads berbasis data. Targeting presisi, optimasi berkelanjutan.</p><div class="svc-tags"><span class="svc-tag">Meta Ads</span><span class="svc-tag">Google Ads</span></div><div class="svc-arrow">↗</div></div>
+    <div class="svc"><div class="svc-num">06</div><span class="svc-icon">🎓</span><h4>Pelatihan AI</h4><p>Workshop dan kursus AI praktis untuk individu, tim perusahaan, dan institusi pendidikan.</p><div class="svc-tags"><span class="svc-tag">Workshop</span><span class="svc-tag">Corporate</span></div><div class="svc-arrow">↗</div></div>
+    <div class="svc"><div class="svc-num">07</div><span class="svc-icon">🧭</span><h4>Konsultasi Digital</h4><p>Audit kondisi digital dan roadmap transformasi yang realistis untuk bisnis kamu.</p><div class="svc-tags"><span class="svc-tag">Audit</span><span class="svc-tag">Roadmap</span></div><div class="svc-arrow">↗</div></div>
+    <div class="svc"><div class="svc-num">08</div><span class="svc-icon">🎨</span><h4>Desain & Branding</h4><p>Identitas visual konsisten — logo, brand guideline, template sosmed, materi marketing.</p><div class="svc-tags"><span class="svc-tag">Logo</span><span class="svc-tag">Brand Kit</span></div><div class="svc-arrow">↗</div></div>
+  </div>
+</section>
+
+<!-- ═══ PROSES ═══ -->
+<section class="process-section rv">
+  <div class="s-eyebrow">Cara Kerja</div>
+  <h2 class="s-title">Dari brief ke hasil nyata<br>dalam <em>5 langkah.</em></h2>
+  <div class="process-grid">
+    <div class="proc"><div class="proc-n">01</div><h4>Konsultasi</h4><p>Pahami kebutuhan dan tujuan bisnis kamu secara mendalam.</p></div>
+    <div class="proc"><div class="proc-n">02</div><h4>Audit & Strategi</h4><p>Analisis kondisi existing, rancang strategi tepat sasaran.</p></div>
+    <div class="proc"><div class="proc-n">03</div><h4>Eksekusi</h4><p>Tim NADI mengerjakan dengan timeline jelas dan update rutin.</p></div>
+    <div class="proc"><div class="proc-n">04</div><h4>Review & Revisi</h4><p>Kamu review, kami revisi sampai benar-benar sesuai ekspektasi.</p></div>
+    <div class="proc"><div class="proc-n">05</div><h4>Optimasi</h4><p>Monitor performa, evaluasi data, optimalkan terus.</p></div>
+  </div>
+</section>
+
+<!-- ═══ SEGMEN ═══ -->
+<section>
+  <div class="rv"><div class="s-eyebrow">Untuk Siapa</div><h2 class="s-title">NADI hadir untuk semua<br>skala <em>bisnis Indonesia.</em></h2></div>
+  <div class="segmen-grid">
+    <div class="seg-card rv"><div class="seg-icon">🏪</div><h3>UMKM & Bisnis Lokal</h3><p>Solusi terjangkau yang langsung berdampak pada penjualan dan kehadiran digital.</p><ul class="seg-list"><li>Konten media sosial harian</li><li>Website company profile</li><li>Chatbot WhatsApp otomatis</li><li>Iklan berbasis lokasi</li></ul></div>
+    <div class="seg-card rv d1"><div class="seg-icon">🚀</div><h3>Startup & Tech Company</h3><p>Infrastruktur konten dan otomasi yang scalable seiring pertumbuhan bisnis.</p><ul class="seg-list"><li>Content & thought leadership</li><li>Marketing automation</li><li>Landing page high-conversion</li><li>Growth strategy</li></ul></div>
+    <div class="seg-card rv d2"><div class="seg-icon">🏢</div><h3>Brand & Korporat</h3><p>Transformasi digital menyeluruh untuk perusahaan menengah-besar.</p><ul class="seg-list"><li>Corporate AI training</li><li>Workflow automation skala besar</li><li>Multi-platform content</li><li>Dedicated account manager</li></ul></div>
+  </div>
+</section>
+
+<!-- ═══ AKADEMI ═══ -->
+<section class="akademi-section" id="akademi">
+  <div class="rv"><div class="s-eyebrow">NADI Akademi</div><h2 class="s-title">Belajar AI yang<br><em style="color:#378add">langsung bisa dipakai.</em></h2><p class="s-body">Tidak hanya mengerjakan — kami juga mendidik. Dari prompt engineering hingga membangun sistem otomasi sendiri.</p></div>
+  <div class="akademi-grid rv">
+    <div class="kursus-list">
+      <div class="kursus-card"><div class="k-icon">⚡</div><div><div class="k-title">Prompt Engineering Mastery</div><div class="k-meta">4 minggu · Online · Semua level</div><span class="k-badge">Paling Populer</span></div></div>
+      <div class="kursus-card"><div class="k-icon">🔄</div><div><div class="k-title">AI Automation dengan n8n & Make</div><div class="k-meta">6 minggu · Online + mentoring</div><span class="k-badge">Praktis</span></div></div>
+      <div class="kursus-card"><div class="k-icon">✍️</div><div><div class="k-title">AI Content Agency dari Nol</div><div class="k-meta">8 minggu · Bootcamp intensif</div><span class="k-badge">Bisnis</span></div></div>
+      <div class="kursus-card"><div class="k-icon">🏢</div><div><div class="k-title">Corporate AI Training</div><div class="k-meta">Custom · In-house · Sertifikat resmi</div><span class="k-badge">Enterprise</span></div></div>
+      <div class="kursus-card"><div class="k-icon">🤖</div><div><div class="k-title">Build Your First Chatbot</div><div class="k-meta">2 minggu · Workshop weekend</div><span class="k-badge">Baru</span></div></div>
+    </div>
+    <div class="akademi-right">
+      <div class="a-stat"><div class="a-stat-num">1.200<span>+</span></div><div class="a-stat-label">Alumni dari seluruh Indonesia</div><ul class="a-benefits"><li>Kurikulum update tiap kuartal</li><li>Instruktur praktisi aktif industri</li><li>Komunitas alumni eksklusif</li><li>Sertifikat diakui mitra industri NADI</li></ul></div>
+      <a class="btn-blue" href="#kontak">Daftar Kursus →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="pricing-section" id="harga">
+  <div class="rv"><div class="s-eyebrow">Harga</div><h2 class="s-title">Transparan, fleksibel,<br><em>tanpa biaya tersembunyi.</em></h2></div>
+  <div class="pricing-tabs">
+    <button class="p-tab active" onclick="switchTab('content',this)">AI Content</button>
+    <button class="p-tab" onclick="switchTab('automation',this)">Automation</button>
+    <button class="p-tab" onclick="switchTab('akademi',this)">Akademi</button>
+  </div>
+  <div id="tab-content" class="pricing-grid rv">
+    <div class="p-card"><div class="p-name">STARTER</div><div class="p-price">Rp 2,5jt <span class="p-period">/bln</span></div><div class="p-sub">Untuk UMKM yang baru mulai</div><hr class="p-div"><ul class="p-feats"><li>30 caption multi-platform/bln</li><li>4 artikel blog SEO</li><li>Visual Canva siap posting</li><li>Content calendar bulanan</li><li>Revisi tidak terbatas</li></ul><a class="p-btn p-btn-outline" href="#kontak">Pilih Starter</a></div>
+    <div class="p-card featured"><div class="p-feat-badge">TERPOPULER</div><div class="p-name">GROWTH</div><div class="p-price">Rp 5jt <span class="p-period">/bln</span></div><div class="p-sub">Untuk bisnis yang serius tumbuh</div><hr class="p-div"><ul class="p-feats"><li>60 caption multi-platform/bln</li><li>8 artikel SEO + riset keyword</li><li>4 video script TikTok/Reels</li><li>Email & WA marketing sequence</li><li>Auto-scheduling konten</li><li>Laporan performa bulanan</li></ul><a class="p-btn p-btn-solid" href="#kontak">Pilih Growth</a></div>
+    <div class="p-card"><div class="p-name">SCALE</div><div class="p-price">Rp 10jt <span class="p-period">/bln</span></div><div class="p-sub">Untuk brand butuh sistem penuh</div><hr class="p-div"><ul class="p-feats"><li>Konten tak terbatas semua platform</li><li>Full automation posting</li><li>Workflow otomasi terintegrasi</li><li>A/B testing rutin</li><li>Dedicated account manager</li><li>Priority support 7×24 jam</li></ul><a class="p-btn p-btn-outline" href="#kontak">Pilih Scale</a></div>
+  </div>
+  <div id="tab-automation" class="pricing-grid rv" style="display:none">
+    <div class="p-card"><div class="p-name">BASIC</div><div class="p-price">Rp 3jt <span class="p-period">/setup</span></div><div class="p-sub">1 workflow siap pakai</div><hr class="p-div"><ul class="p-feats"><li>1 workflow custom</li><li>Integrasi hingga 3 aplikasi</li><li>Dokumentasi & panduan</li><li>Support 30 hari</li></ul><a class="p-btn p-btn-outline" href="#kontak">Mulai</a></div>
+    <div class="p-card featured"><div class="p-feat-badge">TERPOPULER</div><div class="p-name">BUSINESS</div><div class="p-price">Rp 8jt <span class="p-period">/setup</span></div><div class="p-sub">Sistem otomasi menyeluruh</div><hr class="p-div"><ul class="p-feats"><li>Hingga 5 workflow terintegrasi</li><li>Integrasi aplikasi tak terbatas</li><li>Chatbot + automasi pesan</li><li>Dashboard monitoring</li><li>Training tim (2 sesi)</li><li>Support 90 hari</li></ul><a class="p-btn p-btn-solid" href="#kontak">Pilih Business</a></div>
+    <div class="p-card"><div class="p-name">ENTERPRISE</div><div class="p-price">Custom</div><div class="p-sub">Skala penuh untuk korporat</div><hr class="p-div"><ul class="p-feats"><li>Workflow tak terbatas</li><li>Integrasi ERP & CRM</li><li>n8n self-host deployment</li><li>SLA & dedicated support</li></ul><a class="p-btn p-btn-outline" href="#kontak">Hubungi Kami</a></div>
+  </div>
+  <div id="tab-akademi" class="pricing-grid rv" style="display:none">
+    <div class="p-card"><div class="p-name">INDIVIDU</div><div class="p-price">Rp 499rb <span class="p-period">/kursus</span></div><div class="p-sub">Akses 1 kursus pilihan</div><hr class="p-div"><ul class="p-feats"><li>Akses seumur hidup</li><li>Sertifikat digital</li><li>Komunitas alumni</li><li>Update materi gratis</li></ul><a class="p-btn p-btn-outline" href="#kontak">Daftar</a></div>
+    <div class="p-card featured"><div class="p-feat-badge">TERPOPULER</div><div class="p-name">BOOTCAMP</div><div class="p-price">Rp 1,5jt <span class="p-period">/program</span></div><div class="p-sub">Intensif + mentoring</div><hr class="p-div"><ul class="p-feats"><li>Semua akses kursus reguler</li><li>4 sesi mentoring 1-on-1</li><li>Project review langsung</li><li>Job placement support</li><li>Sertifikat resmi NADI</li></ul><a class="p-btn p-btn-solid" href="#kontak">Daftar Bootcamp</a></div>
+    <div class="p-card"><div class="p-name">CORPORATE</div><div class="p-price">Custom</div><div class="p-sub">In-house training tim</div><hr class="p-div"><ul class="p-feats"><li>Kurikulum custom industri</li><li>On-site atau online</li><li>Min. 5 peserta</li><li>Post-training support</li></ul><a class="p-btn p-btn-outline" href="#kontak">Hubungi Kami</a></div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONI ═══ -->
+<section class="testi-section" id="klien">
+  <div class="rv"><div class="s-eyebrow">Testimoni</div><h2 class="s-title">Kata mereka yang<br><em>sudah mencoba.</em></h2></div>
+  <div class="testi-grid">
+    <div class="t-card rv"><div class="t-stars">★★★★★</div><p class="t-quote">"Dalam 3 bulan revenue dari channel online naik 70%. Tim NADI responsif dan selalu ada solusinya."</p><div class="t-author"><div class="t-ava">RA</div><div><div class="t-name">Rini Agustina</div><div class="t-biz">Founder · Kue Lapis Nusantara</div></div></div></div>
+    <div class="t-card rv d1"><div class="t-stars">★★★★★</div><p class="t-quote">"Workflow automation NADI menghemat 20 jam kerja tim kami per minggu. ROI terasa di bulan pertama."</p><div class="t-author"><div class="t-ava">BH</div><div><div class="t-name">Budi Hartono</div><div class="t-biz">CTO · Startup Fintech, Jakarta</div></div></div></div>
+    <div class="t-card rv d2"><div class="t-stars">★★★★★</div><p class="t-quote">"Ikut bootcamp NADI Akademi dan dapat klien pertama 2 minggu setelahnya. Materinya praktis banget."</p><div class="t-author"><div class="t-ava">SM</div><div><div class="t-name">Siska Maharani</div><div class="t-biz">Alumni Bootcamp · Content Agency Owner</div></div></div></div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section" id="kontak">
+  <div class="cta-inner rv">
+    <div>
+      <h2>Siap bertransformasi<br>bersama <em>NADI?</em></h2>
+      <p>Konsultasi pertama gratis, tanpa komitmen. Ceritakan kebutuhan bisnis kamu dan kami bantu tentukan langkah yang tepat.</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn-white" href="https://wa.me/6281234567890">💬 Chat via WhatsApp →</a>
+      <a class="cta-wa" href="mailto:nadi@nagara.id">✉️ nadi@nagara.id</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-wm">NADI</div>
+      <div class="footer-tagline">Nagara Digital Lab Indonesia</div>
+      <p class="footer-desc">Sub unit dari Nagara Group Indonesia — Bandung, Jawa Barat.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <a href="#layanan">AI Content Studio</a>
+      <a href="#layanan">AI Automation</a>
+      <a href="#layanan">Website Profesional</a>
+      <a href="#layanan">Chatbot WA & Web</a>
+      <a href="#layanan">Paid Ads</a>
+    </div>
+    <div class="footer-col">
+      <h4>Lainnya</h4>
+      <a href="#akademi">NADI Akademi</a>
+      <a href="#layanan">Konsultasi Digital</a>
+      <a href="#layanan">Desain & Branding</a>
+      <a href="#harga">Harga</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 NADI — Bagian dari Nagara Group Indonesia</div>
+    <a class="footer-back" href="../nagara-id/index.html">← Kembali ke nagara.id</a>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function l(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(l);})();
+document.querySelectorAll('a,button,.svc,.seg-card,.t-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';curR.style.width='42px';curR.style.height='42px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='9px';cur.style.height='9px';curR.style.width='30px';curR.style.height='30px';});
+});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+function switchTab(name,btn){
+  document.querySelectorAll('.p-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['content','automation','akademi'].forEach(n=>{document.getElementById('tab-'+n).style.display=n===name?'grid':'none';});
+}
+</script>
+</body>
+</html>

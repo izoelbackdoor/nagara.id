@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nagara Group Indonesia</title>
+<meta name="description" content="Nagara Group Indonesia — Grup usaha yang membangun ekosistem bisnis modern untuk Indonesia.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0a;--paper:#f5f2ea;--cream:#ede9db;--white:#faf9f6;
+  --red:#c8382a;--red-soft:rgba(200,56,42,.07);--gold:#b8922e;
+  --muted:#7c7c70;--border:rgba(12,12,10,.1);--shadow:0 2px 12px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ── CURSOR ── */
+.cur,.cur-r{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border-radius:50%;}
+.cur{width:9px;height:9px;background:var(--red);transition:width .18s,height .18s;}
+.cur-r{width:30px;height:30px;border:1.5px solid rgba(200,56,42,.3);z-index:9998;transition:all .2s cubic-bezier(.16,1,.3,1);}
+@media(hover:none){.cur,.cur-r{display:none;}}
+
+/* ── GLOBAL NAV ── */
+.g-nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(245,242,234,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.g-nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 3rem;gap:2rem;
+}
+.g-brand{text-decoration:none;display:flex;flex-direction:column;gap:1px;}
+.g-wordmark{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-.01em;line-height:1;}
+.g-wordmark span{color:var(--red);}
+.g-sub{font-size:9px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;}
+.g-units{display:flex;gap:.25rem;align-items:center;}
+.g-unit-pill{
+  font-size:12px;font-weight:500;padding:6px 14px;border-radius:100px;
+  text-decoration:none;border:1px solid var(--border);color:var(--muted);
+  transition:all .2s;white-space:nowrap;
+}
+.g-unit-pill:hover{border-color:rgba(12,12,10,.25);color:var(--ink);}
+.g-unit-pill.active{background:var(--ink);color:var(--white);border-color:var(--ink);}
+.g-unit-pill.nadi:hover{border-color:#185fa5;color:#185fa5;}
+.g-unit-pill.foam:hover{border-color:#0f6e56;color:#0f6e56;}
+.g-unit-pill.coming{opacity:.45;cursor:default;pointer-events:none;}
+.g-sep{width:1px;height:18px;background:var(--border);margin:0 .25rem;}
+.g-cta{
+  font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;
+  background:var(--ink);color:var(--white);border:none;border-radius:6px;
+  padding:9px 18px;text-decoration:none;cursor:none;transition:background .2s;
+  white-space:nowrap;
+}
+.g-cta:hover{background:var(--red);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:9rem 3rem 5rem;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:72px 72px;opacity:.45;
+  mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.6) 40%,rgba(0,0,0,.6) 70%,transparent);
+}
+.hero-bg-text{
+  position:absolute;bottom:-2rem;right:0;
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(140px,20vw,260px);color:rgba(12,12,10,.025);
+  line-height:1;pointer-events:none;user-select:none;letter-spacing:-.04em;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--red);margin-bottom:2rem;
+  animation:up .6s ease both;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1.5px;background:var(--red);}
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,6vw,5.4rem);
+  font-weight:800;line-height:.96;letter-spacing:-.03em;
+  margin-bottom:1.8rem;max-width:780px;
+  animation:up .6s .08s ease both;
+}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--red);}
+.hero-desc{
+  font-size:16.5px;color:var(--muted);line-height:1.75;font-weight:300;
+  max-width:520px;margin-bottom:2.8rem;
+  animation:up .6s .14s ease both;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:up .6s .2s ease both;}
+.btn-main{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;
+  background:var(--ink);color:var(--white);border:none;border-radius:7px;
+  padding:13px 26px;text-decoration:none;cursor:none;transition:all .2s;display:inline-block;
+}
+.btn-main:hover{background:var(--red);transform:translateY(-1px);}
+.btn-ghost{
+  font-size:13.5px;color:var(--ink);font-weight:500;
+  border:1.5px solid var(--border);border-radius:7px;
+  padding:13px 26px;cursor:none;text-decoration:none;transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--ink);}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:4.5rem;padding-top:2.5rem;
+  border-top:1px solid var(--border);flex-wrap:wrap;
+  animation:up .6s .26s ease both;
+}
+.stat-n{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;color:var(--ink);}
+.stat-n sup{font-size:1.2rem;color:var(--red);}
+.stat-l{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MANIFESTO ── */
+.manifesto{background:var(--ink);padding:5rem 3rem;text-align:center;}
+.manifesto-q{
+  font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(1.5rem,3vw,2.6rem);
+  font-weight:400;line-height:1.5;color:rgba(245,242,234,.8);max-width:760px;margin:0 auto;
+}
+.manifesto-q strong{font-family:'Syne',sans-serif;font-style:normal;font-weight:800;color:var(--white);}
+.manifesto-q em{color:rgba(200,56,42,.85);font-style:italic;}
+.manifesto-attr{margin-top:2rem;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2);}
+
+/* ── UNITS ── */
+.units-section{background:var(--white);padding:7rem 3rem;}
+.section-head{margin-bottom:3.5rem;}
+.s-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:.9rem;display:flex;align-items:center;gap:10px;}
+.s-eyebrow::before{content:'';width:22px;height:1.5px;background:var(--red);}
+.s-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.2vw,2.7rem);font-weight:800;line-height:1.06;letter-spacing:-.025em;}
+.s-title em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--red);}
+.s-body{font-size:15.5px;color:var(--muted);line-height:1.75;font-weight:300;max-width:520px;margin-top:.9rem;}
+
+.units-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.unit-card{border-radius:18px;padding:2.5rem;position:relative;overflow:hidden;cursor:none;transition:transform .3s,box-shadow .3s;}
+.unit-card:hover{transform:translateY(-4px);}
+
+/* NADI card */
+.unit-nadi{background:var(--ink);box-shadow:0 8px 32px rgba(12,12,10,.14);}
+.unit-nadi:hover{box-shadow:0 16px 48px rgba(12,12,10,.2);}
+/* Foam card */
+.unit-foam{background:var(--cream);border:1.5px solid var(--border);}
+.unit-foam:hover{border-color:rgba(12,12,10,.18);box-shadow:var(--shadow);}
+/* Paused row */
+.paused-row{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.unit-paused{background:var(--white);border:1.5px dashed var(--border);border-radius:18px;padding:2rem;opacity:.6;}
+
+.unit-status{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:1.4rem;}
+.s-live-dark{background:rgba(200,56,42,.14);color:#f87168;}
+.s-live-light{background:rgba(12,12,10,.08);color:var(--ink);}
+.s-coming{background:rgba(12,12,10,.05);color:var(--muted);}
+.s-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.dot-live{background:#f87168;animation:blink 2s infinite;}
+.dot-ink{background:var(--ink);}
+.dot-muted{background:var(--muted);}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.unit-logo{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1;margin-bottom:.4rem;}
+.unit-nadi .unit-logo{font-size:2.6rem;color:var(--white);}
+.unit-nadi .unit-logo span{color:var(--red);}
+.unit-foam .unit-logo{font-size:2rem;color:var(--ink);}
+.unit-paused .unit-logo{font-size:1.5rem;color:var(--muted);}
+.unit-fullname{font-size:10.5px;letter-spacing:.08em;margin-bottom:1.4rem;}
+.unit-nadi .unit-fullname{color:rgba(255,255,255,.28);}
+.unit-foam .unit-fullname,.unit-paused .unit-fullname{color:var(--muted);}
+.unit-desc{font-size:14px;line-height:1.7;margin-bottom:1.8rem;}
+.unit-nadi .unit-desc{color:rgba(245,242,234,.5);}
+.unit-foam .unit-desc,.unit-paused .unit-desc{color:var(--muted);}
+.unit-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.8rem;}
+.unit-tag{font-size:10.5px;font-weight:500;padding:3px 10px;border-radius:4px;}
+.unit-nadi .unit-tag{background:rgba(255,255,255,.07);color:rgba(255,255,255,.4);}
+.unit-foam .unit-tag{background:rgba(12,12,10,.07);color:var(--muted);}
+.unit-paused .unit-tag{background:rgba(12,12,10,.04);color:var(--muted);}
+.unit-link{display:inline-flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;text-decoration:none;transition:gap .2s;}
+.unit-nadi .unit-link{color:var(--white);}
+.unit-nadi .unit-link:hover{color:rgba(255,255,255,.65);}
+.unit-foam .unit-link{color:var(--ink);}
+.unit-foam .unit-link:hover{color:var(--red);}
+.unit-link:hover{gap:12px;}
+.unit-coming-note{font-size:12px;color:var(--muted);font-style:italic;}
+
+/* ── VALUES ── */
+.values-section{background:var(--paper);padding:7rem 3rem;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin-top:3.5rem;}
+.val-card{padding:2rem;border-top:2px solid var(--border);transition:border-color .25s;}
+.val-card:hover{border-color:var(--red);}
+.val-num{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:rgba(12,12,10,.05);line-height:1;margin-bottom:.9rem;}
+.val-card h4{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:.5rem;}
+.val-card p{font-size:13.5px;color:var(--muted);line-height:1.7;}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--ink);padding:7rem 3rem;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+.contact-section .s-eyebrow{color:rgba(184,146,46,.8);}
+.contact-section .s-eyebrow::before{background:var(--gold);}
+.contact-section .s-title{color:var(--white);}
+.contact-section .s-body{color:rgba(245,242,234,.35);}
+.contact-item{display:flex;gap:14px;padding:1.4rem 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.contact-item:last-child{border-bottom:none;}
+.c-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.c-label{font-size:10.5px;color:rgba(255,255,255,.28);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;}
+.c-val{font-size:14.5px;color:rgba(245,242,234,.78);}
+.c-note{font-size:12px;color:rgba(255,255,255,.22);margin-top:2px;}
+.form-wrap{display:flex;flex-direction:column;gap:.85rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+.f-input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:11px 15px;font-size:13.5px;color:var(--white);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s;}
+.f-input::placeholder{color:rgba(255,255,255,.22);}
+.f-input:focus{border-color:rgba(200,56,42,.45);}
+textarea.f-input{resize:vertical;min-height:100px;}
+.f-select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:11px 15px;font-size:13.5px;color:rgba(255,255,255,.65);font-family:'DM Sans',sans-serif;outline:none;appearance:none;transition:border-color .2s;}
+.f-select option{background:#1a1a18;color:#fff;}
+.f-select:focus{border-color:rgba(200,56,42,.45);}
+.f-submit{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;background:var(--red);color:#fff;border:none;border-radius:8px;padding:13px;cursor:none;transition:all .2s;}
+.f-submit:hover{background:#a82e23;box-shadow:0 5px 18px rgba(200,56,42,.28);}
+.f-note{font-size:11px;color:rgba(255,255,255,.2);text-align:center;line-height:1.6;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 3rem;}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;}
+.footer-brand{display:flex;flex-direction:column;gap:3px;}
+.footer-wm{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--white);}
+.footer-wm span{color:var(--red);}
+.footer-tagline{font-size:10px;color:rgba(255,255,255,.22);letter-spacing:.12em;text-transform:uppercase;}
+.footer-links{display:flex;gap:1.8rem;flex-wrap:wrap;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:rgba(255,255,255,.68);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.18);}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}
+
+@media(max-width:860px){
+  .g-nav-inner{padding:.85rem 1.2rem;}
+  .g-units{display:none;}
+  .hero,.units-section,.values-section,.contact-section{padding-left:1.2rem;padding-right:1.2rem;}
+  .manifesto{padding:4rem 1.2rem;}
+  h1{font-size:clamp(2.4rem,8vw,3.5rem);}
+  .units-grid{grid-template-columns:1fr;}
+  .paused-row{grid-template-columns:1fr;}
+  .values-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  footer{padding:2rem 1.2rem;}
+  .footer-inner{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- ═══ GLOBAL NAV ═══ -->
+<nav class="g-nav">
+  <div class="g-nav-inner">
+    <a class="g-brand" href="index.html">
+      <div class="g-wordmark"><span>N</span>agara Group</div>
+      <div class="g-sub">Indonesia</div>
+    </a>
+    <div class="g-units">
+      <a class="g-unit-pill active" href="index.html">Grup</a>
+      <div class="g-sep"></div>
+      <a class="g-unit-pill nadi" href="../nadi/index.html">NADI →</a>
+      <a class="g-unit-pill foam" href="../laundry/index.html">Foam & Fold →</a>
+      <div class="g-sep"></div>
+      <span class="g-unit-pill coming" title="Segera hadir">Es Batu</span>
+      <span class="g-unit-pill coming" title="Segera hadir">Tukang Nagara</span>
+    </div>
+    <a class="g-cta" href="#kontak">Hubungi Kami</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-bg-text">N</div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-eyebrow">Nagara Group Indonesia — Bandung, 2026</div>
+    <h1>Membangun bisnis<br>yang <em>tumbuh</em><br>bersama Indonesia.</h1>
+    <p class="hero-desc">Kami adalah grup usaha yang memanfaatkan teknologi dan operasional modern untuk membangun bisnis yang berdampak nyata — dari layanan digital berbasis AI hingga solusi operasional untuk bisnis lokal.</p>
+    <div class="hero-actions">
+      <a class="btn-main" href="#unit-usaha">Lihat Unit Usaha</a>
+      <a class="btn-ghost" href="#kontak">Hubungi Kami</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">2<sup>+</sup></div><div class="stat-l">Unit usaha<br>aktif beroperasi</div></div>
+      <div><div class="stat-n">4</div><div class="stat-l">Lini usaha<br>dalam ekosistem</div></div>
+      <div><div class="stat-n">2026</div><div class="stat-l">Tahun berdiri<br>Bandung, Jawa Barat</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MANIFESTO ═══ -->
+<div class="manifesto rv">
+  <p class="manifesto-q">"Kami percaya bahwa <strong>bisnis yang baik</strong> bukan hanya yang menghasilkan — tetapi yang memberi <em>nilai nyata</em> bagi pelanggan, tim, dan masyarakat di sekitarnya."</p>
+  <div class="manifesto-attr">— Prinsip Nagara Group Indonesia</div>
+</div>
+
+<!-- ═══ UNIT USAHA ═══ -->
+<section class="units-section" id="unit-usaha">
+  <div class="section-head rv">
+    <div class="s-eyebrow">Unit Usaha</div>
+    <h2 class="s-title">Dua unit aktif,<br>dibangun dengan <em>fokus.</em></h2>
+    <p class="s-body">Setiap unit beroperasi secara mandiri namun saling mendukung dalam satu ekosistem. Saat ini dua unit beroperasi penuh, dua lainnya dalam tahap persiapan.</p>
+  </div>
+  <div class="units-grid">
+    <div class="unit-card unit-nadi rv">
+      <div class="unit-status s-live-dark"><span class="s-dot dot-live"></span> Aktif Beroperasi</div>
+      <div class="unit-logo"><span>N</span>ADI</div>
+      <div class="unit-fullname">NAGARA DIGITAL LAB INDONESIA</div>
+      <p class="unit-desc">Lab digital yang membantu bisnis tumbuh melalui konten berbasis AI, otomasi proses, pembuatan website, chatbot, iklan, dan pelatihan AI untuk tim maupun individu.</p>
+      <div class="unit-tags">
+        <span class="unit-tag">AI Content</span><span class="unit-tag">Automation</span>
+        <span class="unit-tag">Website</span><span class="unit-tag">Chatbot</span>
+        <span class="unit-tag">Paid Ads</span><span class="unit-tag">Training</span>
+      </div>
+      <a class="unit-link" href="../nadi/index.html">Buka nadi.nagara.id →</a>
+    </div>
+    <div class="unit-card unit-foam rv d1">
+      <div class="unit-status s-live-light"><span class="s-dot dot-ink"></span> Aktif Beroperasi</div>
+      <div class="unit-logo">Foam & Fold</div>
+      <div class="unit-fullname">NAGARA LAUNDRY SOLUTIONS</div>
+      <p class="unit-desc">Layanan laundry profesional di Bandung untuk kost, hunian, dan klinik — sistem retainer bulanan, pickup & delivery terjadwal, tanpa ribet.</p>
+      <div class="unit-tags">
+        <span class="unit-tag">Laundry B2B</span><span class="unit-tag">Retainer</span>
+        <span class="unit-tag">Bandung</span>
+      </div>
+      <a class="unit-link" href="../laundry/index.html">Buka laundry.nagara.id →</a>
+    </div>
+    <div class="paused-row">
+      <div class="unit-paused rv d2">
+        <div class="unit-status s-coming"><span class="s-dot dot-muted"></span> Dalam Persiapan</div>
+        <div class="unit-logo">Es Batu Kristal</div>
+        <div class="unit-fullname">NAGARA ICE SUPPLY</div>
+        <p class="unit-desc">Distribusi es batu kristal untuk HORECA dan industri F&B di Bandung dan sekitarnya.</p>
+        <div class="unit-tags"><span class="unit-tag">F&B Supply</span><span class="unit-tag">HORECA</span></div>
+        <p class="unit-coming-note">Segera hadir — 2026</p>
+      </div>
+      <div class="unit-paused rv d3">
+        <div class="unit-status s-coming"><span class="s-dot dot-muted"></span> Dalam Persiapan</div>
+        <div class="unit-logo">Tukang Nagara</div>
+        <div class="unit-fullname">NAGARA HOME SERVICES</div>
+        <p class="unit-desc">Platform layanan tukang dan perbaikan rumah on-demand untuk kawasan Bandung Raya.</p>
+        <div class="unit-tags"><span class="unit-tag">Home Services</span><span class="unit-tag">On-demand</span></div>
+        <p class="unit-coming-note">Segera hadir — 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VALUES ═══ -->
+<section class="values-section">
+  <div class="section-head rv">
+    <div class="s-eyebrow">Nilai Kami</div>
+    <h2 class="s-title">Prinsip yang memandu<br>setiap <em>keputusan.</em></h2>
+  </div>
+  <div class="values-grid">
+    <div class="val-card rv"><div class="val-num">01</div><h4>Dampak Sebelum Skala</h4><p>Fondasi kuat dulu sebelum diperluas. Kami tidak mengejar pertumbuhan cepat dengan mengorbankan kualitas.</p></div>
+    <div class="val-card rv d1"><div class="val-num">02</div><h4>Transparan & Jujur</h4><p>Tidak ada biaya tersembunyi, tidak ada janji yang tidak bisa ditepati. Kepercayaan dibangun dari konsistensi.</p></div>
+    <div class="val-card rv d2"><div class="val-num">03</div><h4>Teknologi untuk Semua</h4><p>AI dan teknologi modern harus bisa diakses bisnis lokal Indonesia — bukan hanya perusahaan besar.</p></div>
+    <div class="val-card rv"><div class="val-num">04</div><h4>Lokal, Bukan Lokal-lokal</h4><p>Berbasis di Bandung, berpikir untuk Indonesia. Solusi yang relevan dengan konteks pasar lokal.</p></div>
+    <div class="val-card rv d1"><div class="val-num">05</div><h4>Sistem di Atas Individu</h4><p>Bisnis yang baik berjalan karena sistemnya rapi, bukan karena bergantung pada satu orang.</p></div>
+    <div class="val-card rv d2"><div class="val-num">06</div><h4>Tumbuh Bersama Klien</h4><p>Sukses kami diukur dari sukses klien. Kami mitra, bukan sekadar vendor.</p></div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-section" id="kontak">
+  <div class="contact-grid rv">
+    <div>
+      <div class="s-eyebrow">Hubungi Kami</div>
+      <h2 class="s-title">Mari bicara<br><em>tentang bisnis Anda.</em></h2>
+      <p class="s-body">Terbuka untuk diskusi — baik tentang NADI, Foam & Fold, maupun sekadar berkenalan dengan Nagara Group.</p>
+      <div style="margin-top:2.5rem;">
+        <div class="contact-item"><div class="c-icon">📍</div><div><div class="c-label">Lokasi</div><div class="c-val">Bandung, Jawa Barat</div><div class="c-note">Indonesia</div></div></div>
+        <div class="contact-item"><div class="c-icon">✉️</div><div><div class="c-label">Email</div><div class="c-val">halo@nagara.id</div><div class="c-note">Dibalas dalam 1×24 jam kerja</div></div></div>
+        <div class="contact-item"><div class="c-icon">💬</div><div><div class="c-label">WhatsApp</div><div class="c-val">+62 812-xxxx-xxxx</div><div class="c-note">Senin–Jumat, 08.00–17.00 WIB</div></div></div>
+        <div class="contact-item"><div class="c-icon">📱</div><div><div class="c-label">Media Sosial</div><div class="c-val">@nagaragroup.id</div><div class="c-note">Instagram · LinkedIn · TikTok</div></div></div>
+      </div>
+    </div>
+    <div class="form-wrap rv d1">
+      <p style="font-size:13px;color:rgba(255,255,255,.28);margin-bottom:.2rem;">Kirim pesan ke tim Nagara</p>
+      <div class="form-row">
+        <input class="f-input" type="text" placeholder="Nama Anda">
+        <input class="f-input" type="text" placeholder="Nama bisnis">
+      </div>
+      <input class="f-input" type="email" placeholder="Alamat email">
+      <select class="f-select">
+        <option value="" disabled selected>Saya tertarik dengan…</option>
+        <option>NADI — Layanan Digital & AI</option>
+        <option>Foam & Fold — Laundry B2B</option>
+        <option>Informasi umum Nagara Group</option>
+        <option>Kolaborasi / Partnership</option>
+      </select>
+      <textarea class="f-input" placeholder="Ceritakan kebutuhan Anda…"></textarea>
+      <button class="f-submit">Kirim Pesan →</button>
+      <p class="f-note">Informasi Anda aman bersama kami dan tidak akan dibagikan kepada pihak ketiga.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-wm"><span>N</span>agara Group Indonesia</div>
+      <div class="footer-tagline">Bandung · Indonesia · Est. 2026</div>
+    </div>
+    <div class="footer-links">
+      <a href="#unit-usaha">Unit Usaha</a>
+      <a href="../nadi/index.html">NADI</a>
+      <a href="../laundry/index.html">Foam & Fold</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <div class="footer-copy">© 2026 Nagara Group Indonesia</div>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function l(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(l);})();
+document.querySelectorAll('a,button,.unit-card,.val-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';curR.style.width='42px';curR.style.height='42px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='9px';cur.style.height='9px';curR.style.width='30px';curR.style.height='30px';});
+});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');});},{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
